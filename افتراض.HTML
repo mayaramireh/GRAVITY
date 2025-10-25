@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌍 المعمل الافتراضي للجاذبية</title>
+<style>
+    body {
+        font-family: 'Cairo', sans-serif;
+        direction: rtl;
+        margin: 0;
+        background: linear-gradient(to bottom, #e3f2fd, #ffffff);
+        color: #222;
+        scroll-behavior: smooth;
+    }
+
+    header {
+        background: linear-gradient(90deg, #0d47a1, #42a5f5);
+        color: white;
+        text-align: center;
+        padding: 35px 10px;
+        font-size: 2em;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    nav {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+        background: #1565c0;
+        padding: 15px;
+    }
+
+    nav button {
+        background: #1e88e5;
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    nav button:hover {
+        background: #0d47a1;
+        transform: scale(1.05);
+    }
+
+    .content {
+        max-width: 1100px;
+        margin: auto;
+        padding: 25px;
+    }
+
+    .section {
+        display: none;
+        animation: fadeIn 0.8s ease;
+    }
+    .active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from {opacity: 0;}
+        to {opacity: 1;}
+    }
+
+    .card {
+        background: #fff;
+        border-radius: 15px;
+        padding: 25px;
+        margin: 20px 0;
+        box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        transition: transform 0.3s;
+    }
+
+    .card:hover {
+        transform: translateY(-5px);
+    }
+
+    h2 {
+        color: #0d47a1;
+    }
+
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 15px;
+    }
+
+    .info-card {
+        background: #e3f2fd;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        transition: 0.4s;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    }
+
+    .info-card:hover {
+        background: #bbdefb;
+        transform: scale(1.03);
+    }
+
+    /* معمل حساب القوة */
+    .lab-box {
+        text-align: center;
+        background: #f9f9f9;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 3px 12px rgba(0,0,0,0.1);
+    }
+
+    input {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        margin: 5px;
+        width: 120px;
+        text-align: center;
+    }
+
+    button.calc {
+        background: #ff9800;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 10px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button.calc:hover {
+        background: #e65100;
+    }
+
+    /* محاكاة الدوران */
+    #orbitCanvas {
+        display: block;
+        margin: 25px auto;
+        background: #000;
+        border-radius: 10px;
+    }
+
+    footer {
+        background: #0d47a1;
+        color: white;
+        text-align: center;
+        padding: 15px;
+        margin-top: 30px;
+    }
+</style>
+</head>
+<body>
+
+<header>⚙️ المعمل الافتراضي للجاذبية</header>
+
+<nav>
+    <button onclick="showSection('cards')">بطاقات علمية</button>
+    <button onclick="showSection('lab')">معمل حساب الجاذبية</button>
+    <button onclick="showSection('orbit')">معمل دوران الأجسام</button>
+</nav>
+
+<div class="content">
+
+    <!-- بطاقات معلومات عشوائية -->
+    <div id="cards" class="section active">
+        <div class="card">
+            <h2>🔬 بطاقات معرفية عن الجاذبية</h2>
+            <p>اضغط الزر أدناه لتوليد بطاقات علمية عشوائية عن الجاذبية والنظريات!</p>
+            <button class="calc" onclick="generateCards()">عرض بطاقات عشوائية</button>
+            <div class="card-grid" id="cardContainer"></div>
+        </div>
+    </div>
+
+    <!-- معمل حساب الجاذبية -->
+    <div id="lab" class="section">
+        <div class="card">
+            <h2>⚖️ معمل حساب قوة الجذب بين جسمين</h2>
+            <div class="lab-box">
+                <p>ادخل القيم التالية لحساب القوة بين جسمين باستخدام معادلة نيوتن:</p>
+                <p><b>F = G × (m₁ × m₂) / r²</b></p>
+                <input type="number" id="mass1" placeholder="كتلة الجسم 1 (كجم)">
+                <input type="number" id="mass2" placeholder="كتلة الجسم 2 (كجم)">
+                <input type="number" id="distance" placeholder="المسافة (متر)">
+                <br><br>
+                <button class="calc" onclick="calculateForce()">احسب القوة</button>
+                <p id="result"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- معمل الدوران -->
+    <div id="orbit" class="section">
+        <div class="card">
+            <h2>🌞 معمل دوران الكواكب حول الشمس</h2>
+            <p>شاهد محاكاة بسيطة توضح كيف تدور الكواكب حول الشمس بفعل الجاذبية وفقًا لقوانين كبلر.</p>
+            <canvas id="orbitCanvas" width="500" height="500"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<footer>
+    ⓒ 2025 | معمل الجاذبية الافتراضي — تفاعل، تعلم، واكتشف
+</footer>
+
+<script>
+// إظهار الأقسام
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+// بطاقات علمية
+const cards = [
+    "🔭 إسحاق نيوتن هو أول من وضع قانون الجذب العام سنة 1687.",
+    "🌌 أينشتاين رأى أن الجاذبية ليست قوة بل انحناء في الزمكان.",
+    "🪐 كبلر درس حركة الكواكب ووضع ثلاثة قوانين تصف مداراتها.",
+    "🌍 الجاذبية على سطح الأرض تساوي تقريبًا 9.81 م/ث².",
+    "⚖️ كل جسم في الكون يؤثر بجاذبيته على كل جسم آخر مهما كانت المسافة.",
+    "💫 القمر يدور حول الأرض بفضل الجاذبية وليس لأنه يطير حولها.",
+    "☀️ الشمس تمتلك 99.8٪ من كتلة المجموعة الشمسية، مما يجعلها مركز الجذب الرئيسي.",
+    "🌕 الجاذبية مسؤولة عن ظاهرة المد والجزر على الأرض.",
+    "🚀 بدون الجاذبية، لن يكون هناك غلاف جوي ولا حياة مستقرة على الكواكب.",
+    "🧠 النسبية العامة لأينشتاين فسرت انحناء الضوء حول الأجرام الضخمة."
+];
+
+function generateCards() {
+    const container = document.getElementById('cardContainer');
+    container.innerHTML = "";
+    let randomCards = cards.sort(() => 0.5 - Math.random()).slice(0, 4);
+    randomCards.forEach(text => {
+        const div = document.createElement('div');
+        div.className = 'info-card';
+        div.textContent = text;
+        container.appendChild(div);
+    });
+}
+
+// معمل حساب الجاذبية
+function calculateForce() {
+    const G = 6.674 * Math.pow(10, -11); // ثابت الجاذبية
+    const m1 = parseFloat(document.getElementById('mass1').value);
+    const m2 = parseFloat(document.getElementById('mass2').value);
+    const r = parseFloat(document.getElementById('distance').value);
+    const result = document.getElementById('result');
+
+    if (isNaN(m1) || isNaN(m2) || isNaN(r) || r === 0) {
+        result.innerHTML = "⚠️ الرجاء إدخال قيم صحيحة.";
+        return;
+    }
+
+    const F = G * (m1 * m2) / (r * r);
+    result.innerHTML = `🧲 قوة الجذب بين الجسمين = <b>${F.toExponential(3)}</b> نيوتن`;
+}
+
+// محاكاة دوران الأجسام
+const canvas = document.getElementById("orbitCanvas");
+const ctx = canvas.getContext("2d");
+let angle = 0;
+
+function drawOrbit() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    const centerX = 250, centerY = 250;
+
+    // الشمس
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, 25, 0, Math.PI * 2);
+    ctx.fillStyle = "yellow";
+    ctx.fill();
+
+    // المدار
+    ctx.beginPath();
+    ctx.arc(centerX, centerY, 150, 0, Math.PI * 2);
+    ctx.strokeStyle = "rgba(255,255,255,0.3)";
+    ctx.stroke();
+
+    // الكوكب
+    const x = centerX + 150 * Math.cos(angle);
+    const y = centerY + 150 * Math.sin(angle);
+    ctx.beginPath();
+    ctx.arc(x, y, 10, 0, Math.PI * 2);
+    ctx.fillStyle = "#03a9f4";
+    ctx.fill();
+
+    angle += 0.02;
+    requestAnimationFrame(drawOrbit);
+}
+drawOrbit();
+</script>
+
+</body>
+</html>
